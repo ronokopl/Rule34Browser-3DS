@@ -1570,6 +1570,7 @@ int main(void)
 	if (!vth) vth = threadCreate(video_worker, NULL, 64 * 1024, prio + 1, -2, false);
 
 	load_settings();
+	video_log_path = SETTINGS_DIR "/video_log.txt";
 	if (net_ok) { request_search(); update_check(); }
 	else snprintf(ui_err, sizeof ui_err, "Network init failed");
 
